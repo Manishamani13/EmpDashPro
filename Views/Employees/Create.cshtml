@@ -1,0 +1,100 @@
+﻿@model EmpDashPro.Models.Employee
+@{
+    ViewData["Title"] = "Create Employee";
+}
+
+<h4 class="mb-3">Create New Employee</h4>
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <!-- Scrollable form wrapper with bottom padding -->
+            <div style="max-height: 80vh; overflow-y: auto; padding-right: 10px; padding-bottom: 100px;">
+                <form asp-action="Create" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                    <div class="mb-2">
+                        <label asp-for="Name" class="form-label small"></label>
+                        <input asp-for="Name" class="form-control form-control-sm" />
+                        <span asp-validation-for="Name" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="Designation" class="form-label small"></label>
+                        <input asp-for="Designation" class="form-control form-control-sm" />
+                        <span asp-validation-for="Designation" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="DateOfJoining" class="form-label small"></label>
+                        <input asp-for="DateOfJoining" type="date" class="form-control form-control-sm" />
+                        <span asp-validation-for="DateOfJoining" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="UAN" class="form-label small"></label>
+                        <input asp-for="UAN" class="form-control form-control-sm" />
+                        <span asp-validation-for="UAN" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="BankAccountNo" class="form-label small"></label>
+                        <input asp-for="BankAccountNo" class="form-control form-control-sm" />
+                        <span asp-validation-for="BankAccountNo" class="text-danger small"></span>
+                    </div>
+
+                    <!-- ✅ Gender dropdown -->
+                    <div class="mb-2">
+                        <label asp-for="Gender" class="form-label small"></label>
+                        <select asp-for="Gender" class="form-control form-control-sm"
+                                asp-items="@(new SelectList(new List<string> { "Male", "Female", "Other" }))">
+                            <option value="">-- Select Gender --</option>
+                        </select>
+                        <span asp-validation-for="Gender" class="text-danger small"></span>
+                    </div>
+
+                    <div class="form-check mb-2">
+                        <input asp-for="IsActive" class="form-check-input" id="IsActiveCheckbox" />
+                        <label asp-for="IsActive" class="form-check-label small"></label>
+                    </div>
+
+                    <div class="mb-2">
+                        <label asp-for="RelievedOn" class="form-label small"></label>
+                        <input asp-for="RelievedOn" type="date" class="form-control form-control-sm" id="RelievedOnInput" />
+                        <span asp-validation-for="RelievedOn" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-2">
+                        <label class="form-label small">Upload Image</label>
+                        <input type="file" name="ImageFile" class="form-control form-control-sm" accept="image/*" />
+                    </div>
+
+                    <!-- Save / Cancel Buttons -->
+                    <div class="mt-3 d-flex flex-wrap gap-2 justify-content-end">
+                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                        <a asp-action="Index" class="btn btn-sm btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function toggleRelievedField() {
+            const isActive = document.getElementById("IsActiveCheckbox").checked;
+            const relievedInput = document.getElementById("RelievedOnInput");
+
+            relievedInput.disabled = isActive;
+            if (isActive) relievedInput.value = "";
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            toggleRelievedField();
+            document.getElementById("IsActiveCheckbox").addEventListener("change", toggleRelievedField);
+        });
+    </script>
+}

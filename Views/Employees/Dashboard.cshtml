@@ -1,0 +1,37 @@
+﻿@model IEnumerable<EmpDashPro.Models.Employee>
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="text-2xl font-semibold mb-4">Employee Dashboard</h2>
+
+<div class="grid grid-cols-3 gap-4 mb-6">
+    <div class="bg-blue-200 p-4 rounded-lg shadow">Total: @Model.Count()</div>
+    <div class="bg-green-200 p-4 rounded-lg shadow">Active: @Model.Count(e => e.IsActive)</div>
+    <div class="bg-red-200 p-4 rounded-lg shadow">Relieved: @Model.Count(e => !e.IsActive)</div>
+</div>
+
+<table class="table-auto w-full border-collapse">
+    <thead>
+        <tr class="bg-gray-100">
+            <th class="px-4 py-2">Image</th>
+            <th class="px-4 py-2">Name</th>
+            <th class="px-4 py-2">Designation</th>
+            <th class="px-4 py-2">Joined</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr class="border-t">
+                <td class="px-4 py-2">
+                    <img src="@emp.ImagePath" width="60" height="60" class="rounded-full" />
+                </td>
+                <td class="px-4 py-2">@emp.Name</td>
+                <td class="px-4 py-2">@emp.Designation</td>
+                <td class="px-4 py-2">@emp.DateOfJoining.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

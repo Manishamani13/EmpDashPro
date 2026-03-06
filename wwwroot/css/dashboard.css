@@ -1,0 +1,49 @@
+﻿body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(120deg, #fdfdfd, #fdf4e7);
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    padding: 40px;
+    color: #2c2c2c;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+    padding: 20px 30px;
+}
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+    .profile-card img {
+        border-radius: 15px;
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+    }
+
+.progress-bar {
+    background-color: #eee;
+    border-radius: 20px;
+    height: 10px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    background: linear-gradient(to right, #ffd966, #f7c14b);
+    width: 60%;
+}

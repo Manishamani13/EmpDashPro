@@ -1,0 +1,40 @@
+﻿@model List<EmpDashPro.Models.Employee>
+@{
+    ViewData["Title"] = "Employee List";
+}
+
+<h2 class="mb-3">Employee List</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">+ Add New Employee</a>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Designation</th>
+            <th>Date Of Joining</th>
+            <th>Is Active</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var emp in Model)
+        {
+            <tr>
+                <td>
+                    <img src="@emp.ImagePath" alt="No Image" width="60" height="60" style="object-fit: cover;" />
+                </td>
+                <td>@emp.Name</td>
+                <td>@emp.Designation</td>
+                <td>@emp.DateOfJoining.ToShortDateString()</td>
+                <td>@(emp.IsActive ? "Yes" : "No")</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@emp.EmpId" class="btn btn-info btn-sm">Details</a>
+                    <a asp-action="Edit" asp-route-id="@emp.EmpId" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-id="@emp.EmpId" class="btn btn-danger btn-sm">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

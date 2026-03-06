@@ -1,0 +1,100 @@
+﻿@model EmpDashPro.Models.Employee
+@{
+    ViewData["Title"] = "Edit Employee";
+}
+
+<h2 class="mb-4">Edit Employee</h2>
+
+<div class="row">
+    <div class="col-md-8">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <input type="hidden" asp-for="EmpId" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Name" class="form-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Designation" class="form-label"></label>
+                <input asp-for="Designation" class="form-control" />
+                <span asp-validation-for="Designation" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="DateOfJoining" class="form-label"></label>
+                <input asp-for="DateOfJoining" class="form-control" type="date" />
+                <span asp-validation-for="DateOfJoining" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="UAN" class="form-label"></label>
+                <input asp-for="UAN" class="form-control" />
+                <span asp-validation-for="UAN" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BankAccountNo" class="form-label"></label>
+                <input asp-for="BankAccountNo" class="form-control" />
+                <span asp-validation-for="BankAccountNo" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="IsActive" class="form-check-input" id="IsActiveCheckbox" />
+                <label asp-for="IsActive" class="form-check-label"></label>
+                <span asp-validation-for="IsActive" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="RelievedOn" class="form-label"></label>
+                <input asp-for="RelievedOn" class="form-control" type="date" id="RelievedOnInput" />
+                <span asp-validation-for="RelievedOn" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Upload New Image (optional)</label>
+                <input type="file" name="ImageFile" class="form-control" accept="image/*" />
+            </div>
+
+            @* Show current image *@
+            @if (!string.IsNullOrEmpty(Model.ImagePath))
+            {
+                <div class="mb-3">
+                    <p>Current Image:</p>
+                    <img src="@Model.ImagePath" width="120" class="rounded" />
+                </div>
+            }
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        function toggleRelievedField() {
+            const isActive = document.getElementById("IsActiveCheckbox").checked;
+            const relievedInput = document.getElementById("RelievedOnInput");
+
+            if (isActive) {
+                relievedInput.value = ""; // clear if needed
+                relievedInput.disabled = true;
+            } else {
+                relievedInput.disabled = false;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            toggleRelievedField(); // on page load
+            document.getElementById("IsActiveCheckbox").addEventListener("change", toggleRelievedField);
+        });
+    </script>
+}
